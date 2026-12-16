@@ -1,4 +1,4 @@
-const CACHE_NAME = 'eitaa-shad-pwa-v1';
+const CACHE_NAME = 'hazerbash-pwa-v2';
 const APP_SHELL = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {
