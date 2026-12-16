@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>ایجنت پیام‌رسان ایتا و شاد</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-card: #111a2e;
+      --bg-elevated: #18233c;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #0ea5e9;
+      --primary-hover: #0284c7;
+      --eitaa: #f97316;
+      --shad: #10b981;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Vazirmatn', 'IRANSans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: radial-gradient(circle at top right, rgba(14, 165, 233, 0.15), transparent 45%), var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 88px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 14px 16px;
+      background: rgba(17, 26, 46, 0.86);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+    }
+
+    .brand h1 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      direction: ltr;
+      text-align: right;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      transition: transform 0.12s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-icon {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+    }
+
+    .btn-cloud {
+      width: 100%;
+      background: linear-gradient(135deg, #059669, #0ea5e9);
+      color: #fff;
+      padding: 13px 16px;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.22);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      padding: 6px 12px;
+      font-size: 0.8rem;
+    }
+
+    .btn-edit {
+      background: rgba(14, 165, 233, 0.14);
+      color: #7dd3fc;
+      border: 1px solid rgba(14, 165, 233, 0.3);
+      padding: 6px 12px;
+      font-size: 0.8rem;
+    }
+
+    .status-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+      background: var(--bg-card);
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 9px;
+      font-size: 0.88rem;
+    }
+
+    .tab-btn.active {
+      background: var(--bg-elevated);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .task-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .task-card.disabled {
+      opacity: 0.65;
+    }
+
+    .task-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .badge-eitaa {
+      background: rgba(249, 115, 22, 0.16);
+      color: #fdba74;
+      border: 1px solid rgba(249, 115, 22, 0.35);
+    }
+
+    .badge-shad {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .badge-time {
+      background: rgba(148, 163, 184, 0.14);
+      color: #e2e8f0;
+      direction: ltr;
+    }
+
+    .badge-success {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+    }
+
+    .badge-failed {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+    }
+
+    .badge-pending {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+    }
+
+    .target-line {
+      font-size: 0.94rem;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .message-box {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .task-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .task-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background-color: #334155;
+      border-radius: 999px;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    .switch input:checked + .slider {
+      background-color: var(--primary);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(20px);
+    }
+
+    .fab {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.4);
+      z-index: 30;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.76);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal h2 {
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .form-group input[dir="ltr"] {
+      text-align: left;
+    }
+
+    .form-group textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      z-index: 60;
+      display: none;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    .error-text {
+      color: #fca5a5;
+      font-size: 0.78rem;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="./icon.svg" alt="لوگو" />
+        <div>
+          <h1>ایجنت ایتا و شاد</h1>
+          <small id="repoLabel">متصل نشده</small>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-icon" id="refreshBtn" title="بروزرسانی">🔄 بروزرسانی</button>
+        <button class="btn-icon" id="settingsBtn" title="تنظیمات گیت‌هاب">⚙️</button>
+      </div>
+    </header>
+
+    <button class="btn-cloud" id="runCloudBtn">⚡ اجرای فوری در ابر (GitHub Actions)</button>
+
+    <div class="status-banner" id="statusBanner">
+      <span>وضعیت آخرین اجرا: <strong id="lastUpdatedText">در حال دریافت...</strong></span>
+      <span id="workflowStatusBadge" class="badge badge-pending">نامشخص</span>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tasks">تسک‌های زمان‌بندی‌شده</button>
+      <button class="tab-btn" data-tab="history">تاریخچه اجراها</button>
+    </div>
+
+    <section id="tasksSection" class="card-list"></section>
+    <section id="historySection" class="card-list" style="display: none;"></section>
+  </div>
+
+  <button class="fab" id="addTaskBtn">＋ تسک جدید</button>
+
+  <!-- GitHub Auth Modal -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <h2>اتصال به ریپازیتوری گیت‌هاب</h2>
+      <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 14px;">
+        اطلاعات فقط در حافظه گوشی شما (<code>localStorage</code>) ذخیره می‌شود. توکن باید دسترسی <strong>repo</strong> و <strong>workflow</strong> داشته باشد.
+      </p>
+      <form id="authForm">
+        <div class="form-group">
+          <label for="tokenInput">GitHub Personal Access Token</label>
+          <input id="tokenInput" type="password" dir="ltr" placeholder="ghp_..." required />
+        </div>
+        <div class="form-group">
+          <label for="repoInput">نام ریپازیتوری (owner/repo)</label>
+          <input id="repoInput" type="text" dir="ltr" placeholder="username/eitaa-shad-agent" required />
+        </div>
+        <div class="form-group">
+          <label for="branchInput">نام شاخه (Branch)</label>
+          <input id="branchInput" type="text" dir="ltr" value="main" required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-icon" id="cancelAuthBtn">انصراف</button>
+          <button type="submit" class="btn-primary">ذخیره و اتصال</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add/Edit Task Modal -->
+  <div class="modal-backdrop" id="taskModal">
+    <div class="modal">
+      <h2 id="taskModalTitle">افزودن تسک جدید</h2>
+      <form id="taskForm">
+        <input type="hidden" id="editIndexInput" value="-1" />
+        <div class="form-group">
+          <label for="platformInput">پیام‌رسان</label>
+          <select id="platformInput" required>
+            <option value="eitaa">ایتا (Eitaa)</option>
+            <option value="shad">شاد (Shad)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="targetInput">مقصد (لینک کامل، @آیدی یا نام دقیق چت/کانال)</label>
+          <input id="targetInput" type="text" placeholder="مثلاً https://eitaa.com/channel یا @id یا نام گروه" required />
+        </div>
+        <div class="form-group">
+          <label for="timeInput">ساعت اجرا (به وقت تهران - HH:MM)</label>
+          <input id="timeInput" type="time" dir="ltr" required />
+        </div>
+        <div class="form-group">
+          <label for="messageInput">متن پیام</label>
+          <textarea id="messageInput" placeholder="متن پیام را وارد کنید..." required></textarea>
+        </div>
+        <div class="form-group" style="display: flex; align-items: center; justify-content: space-between;">
+          <label for="enabledInput" style="margin-bottom: 0;">وضعیت فعال بودن تسک</label>
+          <label class="switch">
+            <input type="checkbox" id="enabledInput" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-icon" id="cancelTaskBtn">انصراف</button>
+          <button type="submit" class="btn-primary">ذخیره در گیت‌هاب</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    const STORAGE_KEY = 'eitaa_shad_gh_config_v1';
+    let config = loadConfig();
+    let tasks = [];
+    let tasksSha = null;
+    let stateData = { last_updated: null, runs: {}, history: [] };
+
+    const els = {
+      repoLabel: document.getElementById('repoLabel'),
+      tasksSection: document.getElementById('tasksSection'),
+      historySection: document.getElementById('historySection'),
+      lastUpdatedText: document.getElementById('lastUpdatedText'),
+      workflowStatusBadge: document.getElementById('workflowStatusBadge'),
+      authModal: document.getElementById('authModal'),
+      authForm: document.getElementById('authForm'),
+      tokenInput: document.getElementById('tokenInput'),
+      repoInput: document.getElementById('repoInput'),
+      branchInput: document.getElementById('branchInput'),
+      taskModal: document.getElementById('taskModal'),
+      taskForm: document.getElementById('taskForm'),
+      taskModalTitle: document.getElementById('taskModalTitle'),
+      editIndexInput: document.getElementById('editIndexInput'),
+      platformInput: document.getElementById('platformInput'),
+      targetInput: document.getElementById('targetInput'),
+      timeInput: document.getElementById('timeInput'),
+      messageInput: document.getElementById('messageInput'),
+      enabledInput: document.getElementById('enabledInput'),
+      runCloudBtn: document.getElementById('runCloudBtn'),
+      refreshBtn: document.getElementById('refreshBtn'),
+      settingsBtn: document.getElementById('settingsBtn'),
+      addTaskBtn: document.getElementById('addTaskBtn'),
+      cancelAuthBtn: document.getElementById('cancelAuthBtn'),
+      cancelTaskBtn: document.getElementById('cancelTaskBtn'),
+      toast: document.getElementById('toast'),
+    };
+
+    function loadConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function saveConfig(cfg) {
+      config = cfg;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+    }
+
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => els.toast.classList.remove('show'), 3500);
+    }
+
+    function decodeBase64Utf8(b64) {
+      const cleaned = b64.replace(/\s+/g, '');
+      const binary = atob(cleaned);
+      const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+      return new TextDecoder('utf-8').decode(bytes);
+    }
+
+    function encodeBase64Utf8(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = '';
+      for (const b of bytes) binary += String.fromCharCode(b);
+      return btoa(binary);
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text ?? '';
+      return div.innerHTML;
+    }
+
+    async function ghFetch(path, options = {}) {
+      if (!config?.token || !config?.repo) {
+        throw new Error('ابتدا توکن و نام ریپازیتوری را تنظیم کنید.');
+      }
+      const res = await fetch(`https://api.github.com/repos/${config.repo}${path}`, {
+        ...options,
+        headers: {
+          'Authorization': `Bearer ${config.token}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json',
+          ...(options.headers || {}),
+        },
+      });
+      if (!res.ok) {
+        let detail = '';
+        try {
+          const errJson = await res.json();
+          detail = errJson.message || '';
+        } catch {}
+        throw new Error(`خطای گیت‌هاب (${res.status}): ${detail || res.statusText}`);
+      }
+      if (res.status === 204) return null;
+      return res.json();
+    }
+
+    async function fetchAllData() {
+      if (!config?.token || !config?.repo) {
+        openAuthModal(true);
+        return;
+      }
+
+      els.repoLabel.textContent = config.repo;
+      els.refreshBtn.disabled = true;
+
+      try {
+        const ref = encodeURIComponent(config.branch || 'main');
+        const tasksFile = await ghFetch(`/contents/tasks.json?ref=${ref}`);
+        tasksSha = tasksFile.sha;
+        const parsedTasks = JSON.parse(decodeBase64Utf8(tasksFile.content));
+        tasks = Array.isArray(parsedTasks) ? parsedTasks : [];
+
+        try {
+          const stateFile = await ghFetch(`/contents/state.json?ref=${ref}`);
+          stateData = JSON.parse(decodeBase64Utf8(stateFile.content));
+        } catch {
+          stateData = { last_updated: null, runs: {}, history: [] };
+        }
+
+        try {
+          const runsData = await ghFetch('/actions/workflows/scheduler.yml/runs?per_page=1');
+          const latest = runsData?.workflow_runs?.[0];
+          if (latest) {
+            updateWorkflowBadge(latest);
+          }
+        } catch {
+          els.workflowStatusBadge.textContent = 'در دسترس نیست';
+          els.workflowStatusBadge.className = 'badge badge-pending';
+        }
+
+        renderTasks();
+        renderHistory();
+        els.lastUpdatedText.textContent = stateData.last_updated
+          ? formatTimestamp(stateData.last_updated)
+          : 'هنوز اجرایی ثبت نشده';
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        els.refreshBtn.disabled = false;
+      }
+    }
+
+    function updateWorkflowBadge(run) {
+      if (run.status === 'in_progress' || run.status === 'queued') {
+        els.workflowStatusBadge.textContent = 'در حال اجرا...';
+        els.workflowStatusBadge.className = 'badge badge-pending';
+      } else if (run.conclusion === 'success') {
+        els.workflowStatusBadge.textContent = 'ابر: سالم';
+        els.workflowStatusBadge.className = 'badge badge-success';
+      } else if (run.conclusion) {
+        els.workflowStatusBadge.textContent = `ابر: ${run.conclusion}`;
+        els.workflowStatusBadge.className = 'badge badge-failed';
+      }
+    }
+
+    function formatTimestamp(isoStr) {
+      if (!isoStr) return '-';
+      try {
+        return new Date(isoStr).toLocaleString('fa-IR', {
+          dateStyle: 'short',
+          timeStyle: 'short',
+        });
+      } catch {
+        return isoStr;
+      }
+    }
+
+    function getTaskTarget(task) {
+      return task.target ?? task.target_name ?? '';
+    }
+
+    function getTaskRunInfo(task) {
+      const key = `${task.platform}|${getTaskTarget(task)}|${task.time}`;
+      return stateData?.runs?.[key] || null;
+    }
+
+    function renderTasks() {
+      if (!tasks.length) {
+        els.tasksSection.innerHTML = '<div class="empty-state">هنوز تسکی ثبت نشده است. روی «＋ تسک جدید» بزنید.</div>';
+        return;
+      }
+
+      els.tasksSection.innerHTML = tasks
+        .map((task, idx) => {
+          const target = getTaskTarget(task);
+          const runInfo = getTaskRunInfo(task);
+          const platformBadge = task.platform === 'eitaa'
+            ? '<span class="badge badge-eitaa">ایتا</span>'
+            : '<span class="badge badge-shad">شاد</span>';
+
+          let statusBadge = '<span class="badge badge-pending">بدون سابقه</span>';
+          let errorHtml = '';
+          if (runInfo) {
+            if (runInfo.status === 'success') {
+              statusBadge = `<span class="badge badge-success">آخرین اجرا: موفق (${escapeHtml(runInfo.date || '')})</span>`;
+            } else {
+              statusBadge = `<span class="badge badge-failed">آخرین اجرا: ناموفق</span>`;
+              if (runInfo.error) {
+                errorHtml = `<div class="error-text">خطا: ${escapeHtml(runInfo.error)}</div>`;
+              }
+            }
+          }
+
+          return `
+            <article class="task-card ${task.enabled ? '' : 'disabled'}">
+              <div class="task-top">
+                <div class="badges">
+                  ${platformBadge}
+                  <span class="badge badge-time">🕒 ${escapeHtml(task.time)}</span>
+                  ${statusBadge}
+                </div>
+                <label class="switch" title="فعال/غیرفعال">
+                  <input type="checkbox" ${task.enabled ? 'checked' : ''} onchange="toggleTask(${idx}, this.checked)" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="target-line">مقصد: ${escapeHtml(target)}</div>
+              <div class="message-box">${escapeHtml(task.message)}</div>
+              ${errorHtml}
+              <div class="task-footer">
+                <span>${runInfo?.last_run_at ? 'بروزرسانی: ' + escapeHtml(formatTimestamp(runInfo.last_run_at)) : 'آماده زمان‌بندی'}</span>
+                <div class="task-actions">
+                  <button class="btn-edit" onclick="openEditTask(${idx})">ویرایش</button>
+                  <button class="btn-danger" onclick="deleteTask(${idx})">حذف</button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function renderHistory() {
+      const history = stateData?.history || [];
+      if (!history.length) {
+        els.historySection.innerHTML = '<div class="empty-state">تاریخچه‌ای در state.json ثبت نشده است.</div>';
+        return;
+      }
+
+      els.historySection.innerHTML = history
+        .map((item) => {
+          const isOk = item.status === 'success';
+          return `
+            <article class="task-card">
+              <div class="task-top">
+                <div class="badges">
+                  <span class="badge ${item.platform === 'eitaa' ? 'badge-eitaa' : 'badge-shad'}">${item.platform === 'eitaa' ? 'ایتا' : 'شاد'}</span>
+                  <span class="badge badge-time">${escapeHtml(item.time || '')}</span>
+                  <span class="badge ${isOk ? 'badge-success' : 'badge-failed'}">${isOk ? 'ارسال موفق' : 'خطا'}</span>
+                </div>
+                <small style="color: var(--text-muted);">${escapeHtml(formatTimestamp(item.timestamp))}</small>
+              </div>
+              <div class="target-line">${escapeHtml(item.target || '')}</div>
+              ${item.error ? `<div class="error-text">${escapeHtml(item.error)}</div>` : ''}
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    async function persistTasks(commitMessage) {
+      const normalized = tasks.map((t) => ({
+        platform: t.platform,
+        target: getTaskTarget(t),
+        message: t.message,
+        time: t.time,
+        enabled: Boolean(t.enabled),
+      }));
+      const contentJson = JSON.stringify(normalized, null, 2) + '\n';
+      const body = {
+        message: commitMessage,
+        content: encodeBase64Utf8(contentJson),
+        sha: tasksSha,
+        branch: config.branch || 'main',
+      };
+      const result = await ghFetch('/contents/tasks.json', {
+        method: 'PUT',
+        body: JSON.stringify(body),
+      });
+      tasksSha = result.content.sha;
+      tasks = normalized;
+      renderTasks();
+    }
+
+    window.toggleTask = async (idx, enabled) => {
+      const prev = tasks[idx].enabled;
+      tasks[idx].enabled = enabled;
+      try {
+        await persistTasks(`chore(pwa): ${enabled ? 'enable' : 'disable'} task #${idx + 1}`);
+        showToast(enabled ? 'تسک فعال شد.' : 'تسک غیرفعال شد.');
+      } catch (err) {
+        tasks[idx].enabled = prev;
+        renderTasks();
+        showToast(err.message);
+      }
+    };
+
+    window.deleteTask = async (idx) => {
+      if (!confirm('آیا از حذف این تسک مطمئن هستید؟')) return;
+      const backup = [...tasks];
+      tasks.splice(idx, 1);
+      try {
+        await persistTasks(`chore(pwa): delete task #${idx + 1}`);
+        showToast('تسک حذف و در گیت‌هاب ذخیره شد.');
+      } catch (err) {
+        tasks = backup;
+        renderTasks();
+        showToast(err.message);
+      }
+    };
+
+    window.openEditTask = (idx) => {
+      const task = tasks[idx];
+      els.taskModalTitle.textContent = 'ویرایش تسک';
+      els.editIndexInput.value = String(idx);
+      els.platformInput.value = task.platform;
+      els.targetInput.value = getTaskTarget(task);
+      els.timeInput.value = task.time;
+      els.messageInput.value = task.message;
+      els.enabledInput.checked = Boolean(task.enabled);
+      els.taskModal.classList.add('open');
+    };
+
+    function openAuthModal(force = false) {
+      els.tokenInput.value = config?.token || '';
+      els.repoInput.value = config?.repo || 'ahmadrezasharify0087-hash/eitaa-shad-agent';
+      els.branchInput.value = config?.branch || 'main';
+      els.cancelAuthBtn.style.display = force && !config ? 'none' : 'inline-block';
+      els.authModal.classList.add('open');
+    }
+
+    els.settingsBtn.addEventListener('click', () => openAuthModal(false));
+    els.cancelAuthBtn.addEventListener('click', () => els.authModal.classList.remove('open'));
+    els.refreshBtn.addEventListener('click', fetchAllData);
+
+    els.authForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      saveConfig({
+        token: els.tokenInput.value.trim(),
+        repo: els.repoInput.value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\.git$/, ''),
+        branch: els.branchInput.value.trim() || 'main',
+      });
+      els.authModal.classList.remove('open');
+      await fetchAllData();
+      showToast('اتصال برقرار شد.');
+    });
+
+    els.addTaskBtn.addEventListener('click', () => {
+      els.taskModalTitle.textContent = 'افزودن تسک جدید';
+      els.editIndexInput.value = '-1';
+      els.taskForm.reset();
+      els.enabledInput.checked = true;
+      els.taskModal.classList.add('open');
+    });
+
+    els.cancelTaskBtn.addEventListener('click', () => els.taskModal.classList.remove('open'));
+
+    els.taskForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const idx = Number(els.editIndexInput.value);
+      const item = {
+        platform: els.platformInput.value,
+        target: els.targetInput.value.trim(),
+        time: els.timeInput.value.slice(0, 5),
+        message: els.messageInput.value,
+        enabled: els.enabledInput.checked,
+      };
+      const backup = [...tasks];
+      if (idx >= 0) {
+        tasks[idx] = item;
+      } else {
+        tasks.push(item);
+      }
+
+      try {
+        await persistTasks(idx >= 0 ? `chore(pwa): update task #${idx + 1}` : 'chore(pwa): add new task');
+        els.taskModal.classList.remove('open');
+        showToast('تغییرات با موفقیت در tasks.json ذخیره شد.');
+      } catch (err) {
+        tasks = backup;
+        renderTasks();
+        showToast(err.message);
+      }
+    });
+
+    els.runCloudBtn.addEventListener('click', async () => {
+      els.runCloudBtn.disabled = true;
+      try {
+        await ghFetch('/actions/workflows/scheduler.yml/dispatches', {
+          method: 'POST',
+          body: JSON.stringify({
+            ref: config?.branch || 'main',
+            inputs: { mode: 'run-now' },
+          }),
+        });
+        showToast('درخواست اجرای فوری به GitHub Actions ارسال شد! حدود ۱ دقیقه بعد بروزرسانی بزنید.');
+        setTimeout(fetchAllData, 4000);
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        els.runCloudBtn.disabled = false;
+      }
+    });
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const tab = btn.dataset.tab;
+        els.tasksSection.style.display = tab === 'tasks' ? 'flex' : 'none';
+        els.historySection.style.display = tab === 'history' ? 'flex' : 'none';
+      });
+    });
+
+    fetchAllData();
+  </script>
+</body>
+</html>
