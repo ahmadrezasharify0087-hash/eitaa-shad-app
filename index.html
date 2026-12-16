@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0ea5e9" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="حاضرباش" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -11,57 +11,82 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b1120;
-      --bg-card: #111a2e;
-      --bg-elevated: #18233c;
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273449;
+      --surface-muted: #162032;
       --border: rgba(148, 163, 184, 0.16);
-      --text: #f1f5f9;
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
-      --primary: #0ea5e9;
-      --primary-hover: #0284c7;
-      --eitaa: #f97316;
+      --primary: #3b82f6;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --eitaa: #0ea5e9;
+      --eitaa-soft: rgba(14, 165, 233, 0.15);
+      --eitaa-border: rgba(14, 165, 233, 0.35);
       --shad: #10b981;
+      --shad-soft: rgba(16, 185, 129, 0.15);
+      --shad-border: rgba(16, 185, 129, 0.35);
       --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.14);
       --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
       --warning: #f59e0b;
-      --radius: 16px;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
 
+    html,
     body {
-      font-family: 'Vazirmatn', 'IRANSans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: radial-gradient(circle at top right, rgba(14, 165, 233, 0.15), transparent 45%), var(--bg);
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
       color: var(--text);
-      min-height: 100vh;
-      padding-bottom: 88px;
+      min-height: 100dvh;
       line-height: 1.6;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
     }
 
-    .container {
-      max-width: 720px;
+    .app-shell {
+      width: 100%;
+      max-width: 680px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 14px 14px 0;
     }
 
-    header {
+    /* Header */
+    .app-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-      padding: 14px 16px;
-      background: rgba(17, 26, 46, 0.86);
-      backdrop-filter: blur(12px);
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: var(--radius-lg);
+      margin-bottom: 14px;
       position: sticky;
       top: 10px;
       z-index: 20;
@@ -71,133 +96,198 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
+      flex: 1;
     }
 
-    .brand img {
-      width: 36px;
-      height: 36px;
+    .brand-logo {
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
+      flex-shrink: 0;
     }
 
-    .brand h1 {
+    .brand-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-title {
       font-size: 1rem;
-      font-weight: 700;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
-    .brand small {
+    .brand-en {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      direction: ltr;
+    }
+
+    .repo-pill {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
       direction: ltr;
       text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .header-actions {
       display: flex;
+      align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     button {
       font-family: inherit;
       cursor: pointer;
       border: none;
-      border-radius: 12px;
+      background: transparent;
+      color: inherit;
       font-weight: 600;
-      transition: transform 0.12s ease, background 0.15s ease, opacity 0.15s ease;
+      transition: background-color 0.15s ease, opacity 0.15s ease, transform 0.1s ease;
     }
 
-    button:active {
+    button:active:not(:disabled) {
       transform: scale(0.97);
     }
 
     button:disabled {
-      opacity: 0.5;
+      opacity: 0.55;
       cursor: not-allowed;
     }
 
-    .btn-icon {
-      background: var(--bg-elevated);
-      color: var(--text);
+    .icon-btn {
+      min-width: 44px;
+      height: 44px;
+      padding: 0 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      padding: 8px 12px;
-      font-size: 0.85rem;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.84rem;
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, #0ea5e9, #2563eb);
-      color: #fff;
-      padding: 10px 16px;
-      font-size: 0.9rem;
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
     }
 
-    .btn-cloud {
+    /* Compact Status Card */
+    .status-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .status-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .status-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .status-summary {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .cloud-btn {
       width: 100%;
-      background: linear-gradient(135deg, #059669, #0ea5e9);
-      color: #fff;
-      padding: 13px 16px;
-      font-size: 0.95rem;
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      margin-bottom: 16px;
-      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.22);
     }
 
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.14);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.3);
-      padding: 6px 12px;
-      font-size: 0.8rem;
+    .cloud-btn:hover:not(:disabled) {
+      background: #2563eb;
     }
 
-    .btn-edit {
-      background: rgba(14, 165, 233, 0.14);
-      color: #7dd3fc;
-      border: 1px solid rgba(14, 165, 233, 0.3);
-      padding: 6px 12px;
-      font-size: 0.8rem;
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      display: none;
+      flex-shrink: 0;
     }
 
-    .status-banner {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      margin-bottom: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.84rem;
+    .cloud-btn.loading .spinner {
+      display: inline-block;
     }
 
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Segmented Tabs */
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 16px;
-      background: var(--bg-card);
-      padding: 6px;
-      border-radius: 14px;
+      gap: 6px;
+      padding: 5px;
+      background: var(--surface);
       border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 14px;
     }
 
     .tab-btn {
-      background: transparent;
+      min-height: 42px;
+      border-radius: 10px;
+      font-size: 0.86rem;
       color: var(--text-muted);
-      padding: 9px;
-      font-size: 0.88rem;
     }
 
     .tab-btn.active {
-      background: var(--bg-elevated);
+      background: var(--surface-2);
       color: var(--text);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
     }
 
+    /* Cards & Badges */
     .card-list {
       display: flex;
       flex-direction: column;
@@ -205,112 +295,105 @@
     }
 
     .task-card {
-      background: var(--bg-card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
+      border-radius: var(--radius-lg);
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
+      min-width: 0;
     }
 
-    .task-card.disabled {
+    .task-card.is-disabled {
       opacity: 0.65;
     }
 
     .task-top {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
+      min-width: 0;
     }
 
-    .badges {
+    .task-identity {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
+      min-width: 0;
+      flex: 1;
     }
 
     .badge {
-      font-size: 0.75rem;
-      padding: 3px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
       border-radius: 999px;
+      font-size: 0.74rem;
       font-weight: 700;
+      flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .badge-eitaa {
-      background: rgba(249, 115, 22, 0.16);
-      color: #fdba74;
-      border: 1px solid rgba(249, 115, 22, 0.35);
+      background: var(--eitaa-soft);
+      color: #7dd3fc;
+      border: 1px solid var(--eitaa-border);
     }
 
     .badge-shad {
-      background: rgba(16, 185, 129, 0.16);
+      background: var(--shad-soft);
       color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-    }
-
-    .badge-time {
-      background: rgba(148, 163, 184, 0.14);
-      color: #e2e8f0;
-      direction: ltr;
+      border: 1px solid var(--shad-border);
     }
 
     .badge-success {
-      background: rgba(34, 197, 94, 0.16);
+      background: var(--success-soft);
       color: #86efac;
     }
 
     .badge-failed {
-      background: rgba(239, 68, 68, 0.16);
+      background: var(--danger-soft);
       color: #fca5a5;
     }
 
     .badge-pending {
-      background: rgba(245, 158, 11, 0.16);
+      background: var(--warning-soft);
       color: #fcd34d;
     }
 
-    .target-line {
-      font-size: 0.94rem;
-      font-weight: 600;
-      word-break: break-word;
+    .target-text {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
-    .message-box {
-      background: rgba(15, 23, 42, 0.6);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.86rem;
-      color: #cbd5e1;
-      white-space: pre-wrap;
-      word-break: break-word;
+    .target-text.is-ltr {
+      direction: ltr;
+      text-align: left;
     }
 
-    .task-footer {
-      display: flex;
-      justify-content: space-between;
+    /* Large Touch Switch */
+    .switch-wrap {
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 0.78rem;
-      color: var(--text-muted);
+      justify-content: center;
+      min-width: 48px;
+      min-height: 44px;
+      flex-shrink: 0;
     }
 
-    .task-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    /* Toggle Switch */
     .switch {
       position: relative;
       display: inline-block;
-      width: 44px;
-      height: 24px;
-      flex-shrink: 0;
+      width: 50px;
+      height: 28px;
     }
 
     .switch input {
@@ -322,258 +405,581 @@
     .slider {
       position: absolute;
       inset: 0;
-      background-color: #334155;
+      background: #334155;
       border-radius: 999px;
-      transition: 0.2s;
+      transition: background-color 0.2s ease;
       cursor: pointer;
     }
 
     .slider::before {
       content: "";
       position: absolute;
-      height: 18px;
-      width: 18px;
+      width: 22px;
+      height: 22px;
       left: 3px;
       bottom: 3px;
-      background-color: #fff;
+      background: #ffffff;
       border-radius: 50%;
-      transition: 0.2s;
+      transition: transform 0.2s ease;
     }
 
     .switch input:checked + .slider {
-      background-color: var(--primary);
+      background: var(--primary);
     }
 
     .switch input:checked + .slider::before {
-      transform: translateX(20px);
+      transform: translateX(22px);
     }
 
+    /* Task Middle Section */
+    .task-middle {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .message-preview {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .message-preview.expanded {
+      display: block;
+      -webkit-line-clamp: unset;
+    }
+
+    .expand-btn {
+      align-self: flex-start;
+      font-size: 0.76rem;
+      color: #60a5fa;
+      padding: 2px 0;
+    }
+
+    .task-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .time-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--text);
+      font-weight: 700;
+      direction: ltr;
+    }
+
+    .time-chip svg {
+      width: 15px;
+      height: 15px;
+      color: var(--text-muted);
+    }
+
+    .error-note {
+      font-size: 0.78rem;
+      color: #fca5a5;
+      background: var(--danger-soft);
+      border-radius: 8px;
+      padding: 6px 10px;
+      overflow-wrap: anywhere;
+    }
+
+    /* Task Bottom Action Row (44px+ touch targets) */
+    .task-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .action-btn {
+      min-height: 44px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .action-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .btn-edit {
+      background: var(--primary-soft);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.28);
+    }
+
+    .btn-delete {
+      background: var(--danger-soft);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.28);
+    }
+
+    /* Floating Action Button */
     .fab {
       position: fixed;
-      bottom: 20px;
-      left: 20px;
-      background: linear-gradient(135deg, #0ea5e9, #2563eb);
-      color: #fff;
-      padding: 14px 20px;
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      left: 18px;
+      min-height: 52px;
+      padding: 0 20px;
       border-radius: 999px;
-      font-size: 0.95rem;
-      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.4);
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.94rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.55);
       z-index: 30;
     }
 
-    .modal-backdrop {
+    /* Bottom Sheet & Modals */
+    .sheet-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.76);
-      backdrop-filter: blur(6px);
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(4px);
       display: none;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      padding: 16px;
       z-index: 50;
     }
 
-    .modal-backdrop.open {
+    .sheet-backdrop.open {
       display: flex;
     }
 
-    .modal {
+    .sheet {
       width: 100%;
-      max-width: 460px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-      max-height: 90vh;
+      max-width: 600px;
+      background: var(--surface);
+      border-top: 1px solid var(--border-strong);
+      border-radius: 22px 22px 0 0;
+      padding: 12px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+      max-height: 92dvh;
       overflow-y: auto;
+      animation: sheetUp 0.2s ease-out;
     }
 
-    .modal h2 {
-      font-size: 1.1rem;
+    @media (min-width: 640px) {
+      .sheet-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+
+      .sheet {
+        border: 1px solid var(--border-strong);
+        border-radius: 22px;
+        padding: 20px;
+      }
+    }
+
+    @keyframes sheetUp {
+      from { transform: translateY(24px); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 999px;
+      margin: 0 auto 14px;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       margin-bottom: 14px;
+    }
+
+    .sheet-header h2 {
+      font-size: 1.05rem;
+      font-weight: 800;
     }
 
     .form-group {
       margin-bottom: 14px;
+      min-width: 0;
     }
 
     .form-group label {
       display: block;
-      font-size: 0.84rem;
-      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
       margin-bottom: 6px;
     }
 
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
+    .form-control {
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      min-height: 46px;
       padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-muted);
       color: var(--text);
       font-family: inherit;
       font-size: 0.92rem;
+      display: block;
     }
 
-    .form-group input[dir="ltr"] {
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .form-control.ltr-input {
+      direction: ltr;
       text-align: left;
     }
 
-    .form-group textarea {
-      min-height: 96px;
-      resize: vertical;
+    input[type="time"].form-control {
+      -webkit-appearance: none;
+      appearance: none;
+      direction: ltr;
+      text-align: left;
     }
 
-    .modal-actions {
+    textarea.form-control {
+      min-height: 104px;
+      resize: vertical;
+      line-height: 1.65;
+    }
+
+    /* Segmented Platform Selector */
+    .platform-segment {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .segment-btn {
+      min-height: 48px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      font-weight: 700;
       display: flex;
-      justify-content: flex-end;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .segment-btn.active-eitaa {
+      background: var(--eitaa-soft);
+      border-color: var(--eitaa);
+      color: #7dd3fc;
+    }
+
+    .segment-btn.active-shad {
+      background: var(--shad-soft);
+      border-color: var(--shad);
+      color: #6ee7b7;
+    }
+
+    /* Smart Target Mode Pills */
+    .target-modes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .mode-pill {
+      min-height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      padding: 4px 8px;
+    }
+
+    .mode-pill.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: #93c5fd;
+    }
+
+    .input-hint {
+      margin-top: 6px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      overflow-wrap: anywhere;
+    }
+
+    .input-hint code {
+      direction: ltr;
+      display: inline-block;
+      color: #93c5fd;
+      background: rgba(15, 23, 42, 0.7);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .sheet-actions {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
       gap: 10px;
       margin-top: 16px;
+    }
+
+    .btn-secondary {
+      min-height: 46px;
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .btn-primary-full {
+      min-height: 46px;
+      border-radius: var(--radius-md);
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .btn-danger-full {
+      min-height: 46px;
+      border-radius: var(--radius-md);
+      background: var(--danger);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 700;
     }
 
     .empty-state {
       text-align: center;
       padding: 36px 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
       color: var(--text-muted);
-      background: var(--bg-card);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
+      font-size: 0.9rem;
     }
 
+    /* Toast */
     .toast {
       position: fixed;
-      bottom: 84px;
+      top: 16px;
       left: 50%;
-      transform: translateX(-50%);
-      background: #1e293b;
-      color: #f8fafc;
-      border: 1px solid var(--border);
-      padding: 10px 18px;
-      border-radius: 999px;
+      transform: translateX(-50%) translateY(-16px);
+      width: calc(100% - 28px);
+      max-width: 440px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: #0f172a;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
       font-size: 0.85rem;
-      z-index: 60;
-      display: none;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-      max-width: 90vw;
+      font-weight: 600;
       text-align: center;
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
 
     .toast.show {
-      display: block;
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
-    .error-text {
+    .toast.toast-success {
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #86efac;
+    }
+
+    .toast.toast-error {
+      border-color: rgba(239, 68, 68, 0.45);
       color: #fca5a5;
-      font-size: 0.78rem;
-      margin-top: 4px;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <header class="app-header">
       <div class="brand">
-        <img src="./icon.svg" alt="لوگو" />
-        <div>
-          <h1>حاضرباش <span style="font-size: 0.78rem; font-weight: 500; color: var(--text-muted);">(HazerBash)</span></h1>
-          <small id="repoLabel">متصل نشده</small>
+        <img src="./icon.svg" alt="لوگوی حاضرباش" class="brand-logo" />
+        <div class="brand-text">
+          <h1 class="brand-title">حاضرباش <span class="brand-en">(HazerBash)</span></h1>
+          <span class="repo-pill" id="repoLabel">متصل نشده</span>
         </div>
       </div>
       <div class="header-actions">
-        <button class="btn-icon" id="refreshBtn" title="بروزرسانی">🔄 بروزرسانی</button>
-        <button class="btn-icon" id="settingsBtn" title="تنظیمات گیت‌هاب">⚙️</button>
+        <button class="icon-btn" id="refreshBtn" type="button" aria-label="بروزرسانی">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        </button>
+        <button class="icon-btn" id="settingsBtn" type="button" aria-label="تنظیمات گیت‌هاب">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
       </div>
     </header>
 
-    <button class="btn-cloud" id="runCloudBtn">⚡ اجرای فوری در ابر (GitHub Actions)</button>
+    <section class="status-card">
+      <div class="status-row">
+        <div class="status-meta">
+          <div class="status-label">وضعیت آخرین اجرای ابری</div>
+          <div class="status-summary" id="lastUpdatedText">در حال بررسی...</div>
+        </div>
+        <span id="workflowStatusBadge" class="badge badge-pending">نامشخص</span>
+      </div>
+      <button class="cloud-btn" id="runCloudBtn" type="button">
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="runCloudLabel">اجرای فوری در ابر</span>
+      </button>
+    </section>
 
-    <div class="status-banner" id="statusBanner">
-      <span>وضعیت آخرین اجرا: <strong id="lastUpdatedText">در حال دریافت...</strong></span>
-      <span id="workflowStatusBadge" class="badge badge-pending">نامشخص</span>
-    </div>
+    <nav class="tabs" aria-label="بخش‌ها">
+      <button class="tab-btn active" type="button" data-tab="tasks">تسک‌ها</button>
+      <button class="tab-btn" type="button" data-tab="history">تاریخچه اجرا</button>
+    </nav>
 
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="tasks">تسک‌های زمان‌بندی‌شده</button>
-      <button class="tab-btn" data-tab="history">تاریخچه اجراها</button>
-    </div>
-
-    <section id="tasksSection" class="card-list"></section>
-    <section id="historySection" class="card-list" style="display: none;"></section>
+    <main>
+      <section id="tasksSection" class="card-list"></section>
+      <section id="historySection" class="card-list" style="display: none;"></section>
+    </main>
   </div>
 
-  <button class="fab" id="addTaskBtn">＋ تسک جدید</button>
+  <button class="fab" id="addTaskBtn" type="button">＋ تسک جدید</button>
 
-  <!-- GitHub Auth Modal -->
-  <div class="modal-backdrop" id="authModal">
-    <div class="modal">
-      <h2>اتصال به ریپازیتوری گیت‌هاب</h2>
-      <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 14px;">
-        اطلاعات فقط در حافظه گوشی شما (<code>localStorage</code>) ذخیره می‌شود. توکن باید دسترسی <strong>repo</strong> و <strong>workflow</strong> داشته باشد.
+  <!-- GitHub Auth Bottom Sheet -->
+  <div class="sheet-backdrop" id="authModal">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 id="authTitle">اتصال به گیت‌هاب</h2>
+      </div>
+      <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 14px;">
+        توکن و نام ریپازیتوری فقط روی گوشی شما ذخیره می‌شوند و باید دسترسی‌های <strong style="color: var(--text);">repo</strong> و <strong style="color: var(--text);">workflow</strong> را داشته باشد.
       </p>
       <form id="authForm">
         <div class="form-group">
-          <label for="tokenInput">GitHub Personal Access Token</label>
-          <input id="tokenInput" type="password" dir="ltr" placeholder="ghp_..." required />
+          <label for="tokenInput">توکن شخصی گیت‌هاب (Personal Access Token)</label>
+          <input id="tokenInput" class="form-control ltr-input" type="password" dir="ltr" placeholder="ghp_..." autocomplete="off" required />
         </div>
         <div class="form-group">
-          <label for="repoInput">نام ریپازیتوری (owner/repo)</label>
-          <input id="repoInput" type="text" dir="ltr" placeholder="username/eitaa-shad-agent" required />
+          <label for="repoInput">نام ریپازیتوری خصوصی (owner/repo)</label>
+          <input id="repoInput" class="form-control ltr-input" type="text" dir="ltr" placeholder="username/eitaa-shad-agent" autocomplete="off" required />
         </div>
         <div class="form-group">
           <label for="branchInput">نام شاخه (Branch)</label>
-          <input id="branchInput" type="text" dir="ltr" value="main" required />
+          <input id="branchInput" class="form-control ltr-input" type="text" dir="ltr" value="main" required />
         </div>
-        <div class="modal-actions">
-          <button type="button" class="btn-icon" id="cancelAuthBtn">انصراف</button>
-          <button type="submit" class="btn-primary">ذخیره و اتصال</button>
+        <div class="sheet-actions">
+          <button type="button" class="btn-secondary" id="cancelAuthBtn">انصراف</button>
+          <button type="submit" class="btn-primary-full">ذخیره و اتصال</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Add/Edit Task Modal -->
-  <div class="modal-backdrop" id="taskModal">
-    <div class="modal">
-      <h2 id="taskModalTitle">افزودن تسک جدید</h2>
+  <!-- Add / Edit Task Bottom Sheet -->
+  <div class="sheet-backdrop" id="taskModal">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 id="taskModalTitle">افزودن تسک جدید</h2>
+      </div>
       <form id="taskForm">
         <input type="hidden" id="editIndexInput" value="-1" />
+        <input type="hidden" id="platformInput" value="eitaa" />
+
         <div class="form-group">
-          <label for="platformInput">پیام‌رسان</label>
-          <select id="platformInput" required>
-            <option value="eitaa">ایتا (Eitaa)</option>
-            <option value="shad">شاد (Shad)</option>
-          </select>
+          <label>پیام‌رسان</label>
+          <div class="platform-segment">
+            <button type="button" class="segment-btn active-eitaa" id="segEitaaBtn">ایتا (Eitaa)</button>
+            <button type="button" class="segment-btn" id="segShadBtn">شاد (Shad)</button>
+          </div>
         </div>
+
         <div class="form-group">
-          <label for="targetInput">مقصد (لینک کامل، @آیدی یا نام دقیق چت/کانال)</label>
-          <input id="targetInput" type="text" placeholder="مثلاً https://eitaa.com/channel یا @id یا نام گروه" required />
+          <label for="targetInput">مقصد ارسال پیام</label>
+          <div class="target-modes">
+            <button type="button" class="mode-pill active" data-mode="link">لینک کامل</button>
+            <button type="button" class="mode-pill" data-mode="id">آیدی (@)</button>
+            <button type="button" class="mode-pill" data-mode="name">نام چت</button>
+          </div>
+          <input id="targetInput" class="form-control ltr-input" type="text" dir="ltr" placeholder="https://eitaa.com/channel_id" required />
+          <div class="input-hint" id="targetHint">مثال لینک: <code>https://eitaa.com/my_channel</code></div>
         </div>
+
         <div class="form-group">
-          <label for="timeInput">ساعت اجرا (به وقت تهران - HH:MM)</label>
-          <input id="timeInput" type="time" dir="ltr" required />
+          <label for="timeInput">ساعت اجرا (به وقت تهران)</label>
+          <input id="timeInput" class="form-control ltr-input" type="time" dir="ltr" required />
         </div>
+
         <div class="form-group">
           <label for="messageInput">متن پیام</label>
-          <textarea id="messageInput" placeholder="متن پیام را وارد کنید..." required></textarea>
+          <textarea id="messageInput" class="form-control" dir="rtl" placeholder="متن پیام خود را بنویسید..." required></textarea>
         </div>
-        <div class="form-group" style="display: flex; align-items: center; justify-content: space-between;">
-          <label for="enabledInput" style="margin-bottom: 0;">وضعیت فعال بودن تسک</label>
-          <label class="switch">
-            <input type="checkbox" id="enabledInput" checked />
-            <span class="slider"></span>
-          </label>
+
+        <div class="form-group" style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+          <label for="enabledInput" style="margin-bottom: 0;">فعال بودن تسک</label>
+          <div class="switch-wrap">
+            <label class="switch">
+              <input type="checkbox" id="enabledInput" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
         </div>
-        <div class="modal-actions">
-          <button type="button" class="btn-icon" id="cancelTaskBtn">انصراف</button>
-          <button type="submit" class="btn-primary">ذخیره در گیت‌هاب</button>
+
+        <div class="sheet-actions">
+          <button type="button" class="btn-secondary" id="cancelTaskBtn">انصراف</button>
+          <button type="submit" class="btn-primary-full" id="saveTaskBtn">ذخیره تسک</button>
         </div>
       </form>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <!-- Custom Delete Confirmation Modal -->
+  <div class="sheet-backdrop" id="deleteModal">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="deleteTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 id="deleteTitle">حذف تسک</h2>
+      </div>
+      <p id="deleteDesc" style="font-size: 0.9rem; color: var(--text-secondary); overflow-wrap: anywhere;"></p>
+      <div class="sheet-actions">
+        <button type="button" class="btn-secondary" id="cancelDeleteBtn">انصراف</button>
+        <button type="button" class="btn-danger-full" id="confirmDeleteBtn">بله، حذف شود</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     if ('serviceWorker' in navigator) {
@@ -583,10 +989,13 @@
     }
 
     const STORAGE_KEY = 'eitaa_shad_gh_config_v1';
+    const DEFAULT_REPO = 'ahmadrezasharify0087-hash/eitaa-shad-agent';
     let config = loadConfig();
     let tasks = [];
     let tasksSha = null;
     let stateData = { last_updated: null, runs: {}, history: [] };
+    let targetMode = 'link';
+    let pendingDeleteIndex = -1;
 
     const els = {
       repoLabel: document.getElementById('repoLabel'),
@@ -594,26 +1003,35 @@
       historySection: document.getElementById('historySection'),
       lastUpdatedText: document.getElementById('lastUpdatedText'),
       workflowStatusBadge: document.getElementById('workflowStatusBadge'),
+      runCloudBtn: document.getElementById('runCloudBtn'),
+      runCloudLabel: document.getElementById('runCloudLabel'),
+      refreshBtn: document.getElementById('refreshBtn'),
+      settingsBtn: document.getElementById('settingsBtn'),
+      addTaskBtn: document.getElementById('addTaskBtn'),
       authModal: document.getElementById('authModal'),
       authForm: document.getElementById('authForm'),
       tokenInput: document.getElementById('tokenInput'),
       repoInput: document.getElementById('repoInput'),
       branchInput: document.getElementById('branchInput'),
+      cancelAuthBtn: document.getElementById('cancelAuthBtn'),
       taskModal: document.getElementById('taskModal'),
       taskForm: document.getElementById('taskForm'),
       taskModalTitle: document.getElementById('taskModalTitle'),
       editIndexInput: document.getElementById('editIndexInput'),
       platformInput: document.getElementById('platformInput'),
+      segEitaaBtn: document.getElementById('segEitaaBtn'),
+      segShadBtn: document.getElementById('segShadBtn'),
       targetInput: document.getElementById('targetInput'),
+      targetHint: document.getElementById('targetHint'),
       timeInput: document.getElementById('timeInput'),
       messageInput: document.getElementById('messageInput'),
       enabledInput: document.getElementById('enabledInput'),
-      runCloudBtn: document.getElementById('runCloudBtn'),
-      refreshBtn: document.getElementById('refreshBtn'),
-      settingsBtn: document.getElementById('settingsBtn'),
-      addTaskBtn: document.getElementById('addTaskBtn'),
-      cancelAuthBtn: document.getElementById('cancelAuthBtn'),
       cancelTaskBtn: document.getElementById('cancelTaskBtn'),
+      saveTaskBtn: document.getElementById('saveTaskBtn'),
+      deleteModal: document.getElementById('deleteModal'),
+      deleteDesc: document.getElementById('deleteDesc'),
+      cancelDeleteBtn: document.getElementById('cancelDeleteBtn'),
+      confirmDeleteBtn: document.getElementById('confirmDeleteBtn'),
       toast: document.getElementById('toast'),
     };
 
@@ -631,11 +1049,13 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
     }
 
-    function showToast(msg) {
+    function showToast(msg, type = 'info') {
       els.toast.textContent = msg;
-      els.toast.classList.add('show');
+      els.toast.className = `toast show ${type === 'success' ? 'toast-success' : type === 'error' ? 'toast-error' : ''}`;
       clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => els.toast.classList.remove('show'), 3500);
+      showToast._timer = setTimeout(() => {
+        els.toast.classList.remove('show');
+      }, 3600);
     }
 
     function decodeBase64Utf8(b64) {
@@ -658,9 +1078,58 @@
       return div.innerHTML;
     }
 
+    function isLtrTarget(value) {
+      const v = (value || '').trim();
+      return v.startsWith('http://') || v.startsWith('https://') || v.startsWith('@');
+    }
+
+    function detectTargetMode(value) {
+      const v = (value || '').trim();
+      if (v.startsWith('http://') || v.startsWith('https://')) return 'link';
+      if (v.startsWith('@')) return 'id';
+      return 'name';
+    }
+
+    function setPlatform(platform) {
+      els.platformInput.value = platform;
+      els.segEitaaBtn.className = `segment-btn ${platform === 'eitaa' ? 'active-eitaa' : ''}`;
+      els.segShadBtn.className = `segment-btn ${platform === 'shad' ? 'active-shad' : ''}`;
+      updateTargetHelper();
+    }
+
+    function setTargetMode(mode) {
+      targetMode = mode;
+      document.querySelectorAll('.mode-pill').forEach((pill) => {
+        pill.classList.toggle('active', pill.dataset.mode === mode);
+      });
+      updateTargetHelper();
+    }
+
+    function updateTargetHelper() {
+      const platform = els.platformInput.value;
+      const sampleUrl = platform === 'shad' ? 'https://shad.ir/my_channel' : 'https://eitaa.com/my_channel';
+
+      if (targetMode === 'link') {
+        els.targetInput.dir = 'ltr';
+        els.targetInput.classList.add('ltr-input');
+        els.targetInput.placeholder = sampleUrl;
+        els.targetHint.innerHTML = `لینک کامل کانال یا گروه را وارد کنید، مثل <code>${sampleUrl}</code>`;
+      } else if (targetMode === 'id') {
+        els.targetInput.dir = 'ltr';
+        els.targetInput.classList.add('ltr-input');
+        els.targetInput.placeholder = '@my_channel';
+        els.targetHint.innerHTML = 'آیدی را با علامت <code>@</code> در ابتدا وارد کنید، مثل <code>@my_channel</code>';
+      } else {
+        els.targetInput.dir = 'rtl';
+        els.targetInput.classList.remove('ltr-input');
+        els.targetInput.placeholder = 'مثلاً پیام‌های ذخیره شده یا گروه همکاران';
+        els.targetHint.textContent = 'نام دقیق مخاطب، گروه یا کانال را مطابق لیست چت‌ها بنویسید.';
+      }
+    }
+
     async function ghFetch(path, options = {}) {
       if (!config?.token || !config?.repo) {
-        throw new Error('ابتدا توکن و نام ریپازیتوری را تنظیم کنید.');
+        throw new Error('ابتدا توکن و نام ریپازیتوری را وارد کنید.');
       }
       const res = await fetch(`https://api.github.com/repos/${config.repo}${path}`, {
         ...options,
@@ -706,24 +1175,32 @@
           stateData = { last_updated: null, runs: {}, history: [] };
         }
 
+        let latestActionText = '';
         try {
           const runsData = await ghFetch('/actions/workflows/scheduler.yml/runs?per_page=1');
           const latest = runsData?.workflow_runs?.[0];
           if (latest) {
-            updateWorkflowBadge(latest);
+            latestActionText = updateWorkflowBadge(latest);
           }
         } catch {
-          els.workflowStatusBadge.textContent = 'در دسترس نیست';
+          els.workflowStatusBadge.textContent = 'بدون دسترسی';
           els.workflowStatusBadge.className = 'badge badge-pending';
         }
 
         renderTasks();
         renderHistory();
-        els.lastUpdatedText.textContent = stateData.last_updated
-          ? formatTimestamp(stateData.last_updated)
-          : 'هنوز اجرایی ثبت نشده';
+
+        if (stateData?.history?.length) {
+          const last = stateData.history[0];
+          const okText = last.status === 'success' ? 'موفق' : 'ناموفق';
+          els.lastUpdatedText.textContent = `${okText} • ${formatTimestamp(stateData.last_updated)}`;
+        } else if (latestActionText) {
+          els.lastUpdatedText.textContent = latestActionText;
+        } else {
+          els.lastUpdatedText.textContent = 'هنوز اجرایی ثبت نشده است';
+        }
       } catch (err) {
-        showToast(err.message);
+        showToast(err.message, 'error');
       } finally {
         els.refreshBtn.disabled = false;
       }
@@ -731,15 +1208,21 @@
 
     function updateWorkflowBadge(run) {
       if (run.status === 'in_progress' || run.status === 'queued') {
-        els.workflowStatusBadge.textContent = 'در حال اجرا...';
+        els.workflowStatusBadge.textContent = 'در حال اجرا';
         els.workflowStatusBadge.className = 'badge badge-pending';
-      } else if (run.conclusion === 'success') {
-        els.workflowStatusBadge.textContent = 'ابر: سالم';
-        els.workflowStatusBadge.className = 'badge badge-success';
-      } else if (run.conclusion) {
-        els.workflowStatusBadge.textContent = `ابر: ${run.conclusion}`;
-        els.workflowStatusBadge.className = 'badge badge-failed';
+        return 'ربات در ابر در حال اجراست...';
       }
+      if (run.conclusion === 'success') {
+        els.workflowStatusBadge.textContent = 'سالم';
+        els.workflowStatusBadge.className = 'badge badge-success';
+        return `آخرین اجرا موفق (${formatTimestamp(run.updated_at)})`;
+      }
+      if (run.conclusion) {
+        els.workflowStatusBadge.textContent = 'خطا';
+        els.workflowStatusBadge.className = 'badge badge-failed';
+        return `آخرین اجرا ناموفق (${formatTimestamp(run.updated_at)})`;
+      }
+      return '';
     }
 
     function formatTimestamp(isoStr) {
@@ -765,53 +1248,72 @@
 
     function renderTasks() {
       if (!tasks.length) {
-        els.tasksSection.innerHTML = '<div class="empty-state">هنوز تسکی ثبت نشده است. روی «＋ تسک جدید» بزنید.</div>';
+        els.tasksSection.innerHTML = '<div class="empty-state">هنوز تسکی ثبت نشده است.<br>برای شروع دکمه <strong>«＋ تسک جدید»</strong> را لمس کنید.</div>';
         return;
       }
 
       els.tasksSection.innerHTML = tasks
         .map((task, idx) => {
           const target = getTaskTarget(task);
+          const ltrClass = isLtrTarget(target) ? 'is-ltr' : '';
           const runInfo = getTaskRunInfo(task);
-          const platformBadge = task.platform === 'eitaa'
+          const isEitaa = task.platform === 'eitaa';
+          const platformBadge = isEitaa
             ? '<span class="badge badge-eitaa">ایتا</span>'
             : '<span class="badge badge-shad">شاد</span>';
 
-          let statusBadge = '<span class="badge badge-pending">بدون سابقه</span>';
+          let statusBadge = '<span class="badge badge-pending">در انتظار اجرا</span>';
           let errorHtml = '';
           if (runInfo) {
             if (runInfo.status === 'success') {
-              statusBadge = `<span class="badge badge-success">آخرین اجرا: موفق (${escapeHtml(runInfo.date || '')})</span>`;
+              statusBadge = `<span class="badge badge-success">ارسال موفق • ${escapeHtml(runInfo.date || '')}</span>`;
             } else {
-              statusBadge = `<span class="badge badge-failed">آخرین اجرا: ناموفق</span>`;
+              statusBadge = '<span class="badge badge-failed">خطا در ارسال</span>';
               if (runInfo.error) {
-                errorHtml = `<div class="error-text">خطا: ${escapeHtml(runInfo.error)}</div>`;
+                errorHtml = `<div class="error-note">جزئیات خطا: ${escapeHtml(runInfo.error)}</div>`;
               }
             }
           }
 
+          const hasLongMessage = (task.message || '').length > 90 || (task.message || '').includes('\n');
+
           return `
-            <article class="task-card ${task.enabled ? '' : 'disabled'}">
+            <article class="task-card ${task.enabled ? '' : 'is-disabled'}">
               <div class="task-top">
-                <div class="badges">
+                <div class="task-identity">
                   ${platformBadge}
-                  <span class="badge badge-time">🕒 ${escapeHtml(task.time)}</span>
+                  <div class="target-text ${ltrClass}" title="${escapeHtml(target)}">${escapeHtml(target)}</div>
+                </div>
+                <div class="switch-wrap">
+                  <label class="switch" aria-label="تغییر وضعیت تسک">
+                    <input type="checkbox" ${task.enabled ? 'checked' : ''} onchange="toggleTask(${idx}, this.checked)" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="task-middle">
+                <div class="message-preview" id="msgPreview-${idx}">${escapeHtml(task.message)}</div>
+                ${hasLongMessage ? `<button type="button" class="expand-btn" onclick="toggleMessageExpand(${idx}, this)">مشاهده کامل پیام</button>` : ''}
+                <div class="task-meta-row">
+                  <span class="time-chip">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    ${escapeHtml(task.time)}
+                  </span>
                   ${statusBadge}
                 </div>
-                <label class="switch" title="فعال/غیرفعال">
-                  <input type="checkbox" ${task.enabled ? 'checked' : ''} onchange="toggleTask(${idx}, this.checked)" />
-                  <span class="slider"></span>
-                </label>
+                ${errorHtml}
               </div>
-              <div class="target-line">مقصد: ${escapeHtml(target)}</div>
-              <div class="message-box">${escapeHtml(task.message)}</div>
-              ${errorHtml}
-              <div class="task-footer">
-                <span>${runInfo?.last_run_at ? 'بروزرسانی: ' + escapeHtml(formatTimestamp(runInfo.last_run_at)) : 'آماده زمان‌بندی'}</span>
-                <div class="task-actions">
-                  <button class="btn-edit" onclick="openEditTask(${idx})">ویرایش</button>
-                  <button class="btn-danger" onclick="deleteTask(${idx})">حذف</button>
-                </div>
+
+              <div class="task-actions">
+                <button type="button" class="action-btn btn-edit" onclick="openEditTask(${idx})">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                  ویرایش
+                </button>
+                <button type="button" class="action-btn btn-delete" onclick="requestDeleteTask(${idx})">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                  حذف
+                </button>
               </div>
             </article>
           `;
@@ -822,30 +1324,44 @@
     function renderHistory() {
       const history = stateData?.history || [];
       if (!history.length) {
-        els.historySection.innerHTML = '<div class="empty-state">تاریخچه‌ای در state.json ثبت نشده است.</div>';
+        els.historySection.innerHTML = '<div class="empty-state">هنوز گزارشی در تاریخچه ثبت نشده است.</div>';
         return;
       }
 
       els.historySection.innerHTML = history
         .map((item) => {
           const isOk = item.status === 'success';
+          const isEitaa = item.platform === 'eitaa';
+          const ltrClass = isLtrTarget(item.target) ? 'is-ltr' : '';
           return `
             <article class="task-card">
               <div class="task-top">
-                <div class="badges">
-                  <span class="badge ${item.platform === 'eitaa' ? 'badge-eitaa' : 'badge-shad'}">${item.platform === 'eitaa' ? 'ایتا' : 'شاد'}</span>
-                  <span class="badge badge-time">${escapeHtml(item.time || '')}</span>
-                  <span class="badge ${isOk ? 'badge-success' : 'badge-failed'}">${isOk ? 'ارسال موفق' : 'خطا'}</span>
+                <div class="task-identity">
+                  <span class="badge ${isEitaa ? 'badge-eitaa' : 'badge-shad'}">${isEitaa ? 'ایتا' : 'شاد'}</span>
+                  <div class="target-text ${ltrClass}">${escapeHtml(item.target || '')}</div>
                 </div>
-                <small style="color: var(--text-muted);">${escapeHtml(formatTimestamp(item.timestamp))}</small>
+                <span class="badge ${isOk ? 'badge-success' : 'badge-failed'}">${isOk ? 'موفق' : 'خطا'}</span>
               </div>
-              <div class="target-line">${escapeHtml(item.target || '')}</div>
-              ${item.error ? `<div class="error-text">${escapeHtml(item.error)}</div>` : ''}
+              <div class="task-meta-row">
+                <span class="time-chip">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  ${escapeHtml(item.time || '')}
+                </span>
+                <span>${escapeHtml(formatTimestamp(item.timestamp))}</span>
+              </div>
+              ${item.error ? `<div class="error-note">${escapeHtml(item.error)}</div>` : ''}
             </article>
           `;
         })
         .join('');
     }
+
+    window.toggleMessageExpand = (idx, btn) => {
+      const box = document.getElementById(`msgPreview-${idx}`);
+      if (!box) return;
+      const expanded = box.classList.toggle('expanded');
+      btn.textContent = expanded ? 'بستن متن' : 'مشاهده کامل پیام';
+    };
 
     async function persistTasks(commitMessage) {
       const normalized = tasks.map((t) => ({
@@ -856,15 +1372,14 @@
         enabled: Boolean(t.enabled),
       }));
       const contentJson = JSON.stringify(normalized, null, 2) + '\n';
-      const body = {
-        message: commitMessage,
-        content: encodeBase64Utf8(contentJson),
-        sha: tasksSha,
-        branch: config.branch || 'main',
-      };
       const result = await ghFetch('/contents/tasks.json', {
         method: 'PUT',
-        body: JSON.stringify(body),
+        body: JSON.stringify({
+          message: commitMessage,
+          content: encodeBase64Utf8(contentJson),
+          sha: tasksSha,
+          branch: config.branch || 'main',
+        }),
       });
       tasksSha = result.content.sha;
       tasks = normalized;
@@ -876,34 +1391,54 @@
       tasks[idx].enabled = enabled;
       try {
         await persistTasks(`chore(pwa): ${enabled ? 'enable' : 'disable'} task #${idx + 1}`);
-        showToast(enabled ? 'تسک فعال شد.' : 'تسک غیرفعال شد.');
+        showToast(enabled ? 'تسک فعال شد.' : 'تسک غیرفعال شد.', 'success');
       } catch (err) {
         tasks[idx].enabled = prev;
         renderTasks();
-        showToast(err.message);
+        showToast(err.message, 'error');
       }
     };
 
-    window.deleteTask = async (idx) => {
-      if (!confirm('آیا از حذف این تسک مطمئن هستید؟')) return;
+    window.requestDeleteTask = (idx) => {
+      pendingDeleteIndex = idx;
+      const target = getTaskTarget(tasks[idx]);
+      els.deleteDesc.textContent = `آیا مطمئن هستید که می‌خواهید تسک مربوط به «${target}» در ساعت ${tasks[idx].time} را حذف کنید؟`;
+      els.deleteModal.classList.add('open');
+    };
+
+    els.cancelDeleteBtn.addEventListener('click', () => {
+      pendingDeleteIndex = -1;
+      els.deleteModal.classList.remove('open');
+    });
+
+    els.confirmDeleteBtn.addEventListener('click', async () => {
+      if (pendingDeleteIndex < 0) return;
+      const idx = pendingDeleteIndex;
       const backup = [...tasks];
+      els.confirmDeleteBtn.disabled = true;
       tasks.splice(idx, 1);
       try {
         await persistTasks(`chore(pwa): delete task #${idx + 1}`);
-        showToast('تسک حذف و در گیت‌هاب ذخیره شد.');
+        els.deleteModal.classList.remove('open');
+        pendingDeleteIndex = -1;
+        showToast('تسک با موفقیت حذف شد.', 'success');
       } catch (err) {
         tasks = backup;
         renderTasks();
-        showToast(err.message);
+        showToast(err.message, 'error');
+      } finally {
+        els.confirmDeleteBtn.disabled = false;
       }
-    };
+    });
 
     window.openEditTask = (idx) => {
       const task = tasks[idx];
+      const target = getTaskTarget(task);
       els.taskModalTitle.textContent = 'ویرایش تسک';
       els.editIndexInput.value = String(idx);
-      els.platformInput.value = task.platform;
-      els.targetInput.value = getTaskTarget(task);
+      setPlatform(task.platform);
+      setTargetMode(detectTargetMode(target));
+      els.targetInput.value = target;
       els.timeInput.value = task.time;
       els.messageInput.value = task.message;
       els.enabledInput.checked = Boolean(task.enabled);
@@ -912,7 +1447,7 @@
 
     function openAuthModal(force = false) {
       els.tokenInput.value = config?.token || '';
-      els.repoInput.value = config?.repo || 'ahmadrezasharify0087-hash/eitaa-shad-agent';
+      els.repoInput.value = config?.repo || DEFAULT_REPO;
       els.branchInput.value = config?.branch || 'main';
       els.cancelAuthBtn.style.display = force && !config ? 'none' : 'inline-block';
       els.authModal.classList.add('open');
@@ -921,6 +1456,27 @@
     els.settingsBtn.addEventListener('click', () => openAuthModal(false));
     els.cancelAuthBtn.addEventListener('click', () => els.authModal.classList.remove('open'));
     els.refreshBtn.addEventListener('click', fetchAllData);
+
+    els.segEitaaBtn.addEventListener('click', () => setPlatform('eitaa'));
+    els.segShadBtn.addEventListener('click', () => setPlatform('shad'));
+
+    document.querySelectorAll('.mode-pill').forEach((pill) => {
+      pill.addEventListener('click', () => setTargetMode(pill.dataset.mode));
+    });
+
+    els.targetInput.addEventListener('input', () => {
+      const v = els.targetInput.value.trim();
+      if (v.startsWith('http://') || v.startsWith('https://')) {
+        els.targetInput.dir = 'ltr';
+        els.targetInput.classList.add('ltr-input');
+      } else if (v.startsWith('@')) {
+        els.targetInput.dir = 'ltr';
+        els.targetInput.classList.add('ltr-input');
+      } else if (targetMode === 'name') {
+        els.targetInput.dir = 'rtl';
+        els.targetInput.classList.remove('ltr-input');
+      }
+    });
 
     els.authForm.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -931,13 +1487,15 @@
       });
       els.authModal.classList.remove('open');
       await fetchAllData();
-      showToast('اتصال برقرار شد.');
+      showToast('اتصال به گیت‌هاب برقرار شد.', 'success');
     });
 
     els.addTaskBtn.addEventListener('click', () => {
       els.taskModalTitle.textContent = 'افزودن تسک جدید';
       els.editIndexInput.value = '-1';
       els.taskForm.reset();
+      setPlatform('eitaa');
+      setTargetMode('link');
       els.enabledInput.checked = true;
       els.taskModal.classList.add('open');
     });
@@ -955,6 +1513,8 @@
         enabled: els.enabledInput.checked,
       };
       const backup = [...tasks];
+      els.saveTaskBtn.disabled = true;
+
       if (idx >= 0) {
         tasks[idx] = item;
       } else {
@@ -964,16 +1524,20 @@
       try {
         await persistTasks(idx >= 0 ? `chore(pwa): update task #${idx + 1}` : 'chore(pwa): add new task');
         els.taskModal.classList.remove('open');
-        showToast('تغییرات با موفقیت در tasks.json ذخیره شد.');
+        showToast('تسک در گیت‌هاب ذخیره شد.', 'success');
       } catch (err) {
         tasks = backup;
         renderTasks();
-        showToast(err.message);
+        showToast(err.message, 'error');
+      } finally {
+        els.saveTaskBtn.disabled = false;
       }
     });
 
     els.runCloudBtn.addEventListener('click', async () => {
       els.runCloudBtn.disabled = true;
+      els.runCloudBtn.classList.add('loading');
+      els.runCloudLabel.textContent = 'در حال ارسال درخواست...';
       try {
         await ghFetch('/actions/workflows/scheduler.yml/dispatches', {
           method: 'POST',
@@ -982,13 +1546,25 @@
             inputs: { mode: 'run-now' },
           }),
         });
-        showToast('درخواست اجرای فوری به GitHub Actions ارسال شد! حدود ۱ دقیقه بعد بروزرسانی بزنید.');
+        showToast('درخواست اجرای فوری ثبت شد! حدود ۱ دقیقه دیگر وضعیت را بروزرسانی کنید.', 'success');
         setTimeout(fetchAllData, 4000);
       } catch (err) {
-        showToast(err.message);
+        showToast(err.message, 'error');
       } finally {
         els.runCloudBtn.disabled = false;
+        els.runCloudBtn.classList.remove('loading');
+        els.runCloudLabel.textContent = 'اجرای فوری در ابر';
       }
+    });
+
+    // Close bottom sheets on backdrop tap
+    [els.authModal, els.taskModal, els.deleteModal].forEach((backdrop) => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) {
+          if (backdrop === els.authModal && !config) return;
+          backdrop.classList.remove('open');
+        }
+      });
     });
 
     document.querySelectorAll('.tab-btn').forEach((btn) => {
