@@ -1,0 +1,21 @@
+{
+  "name": "ایجنت ارسال پیام ایتا و شاد",
+  "short_name": "پیام‌رسان خودکار",
+  "description": "مدیریت و زمان‌بندی ارسال خودکار پیام در ایتا و شاد",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "fa",
+  "background_color": "#0b1120",
+  "theme_color": "#0ea5e9",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
